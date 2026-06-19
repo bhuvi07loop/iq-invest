@@ -1,0 +1,7 @@
+'use client';
+import { useMemo, useState } from 'react';
+import { Card } from '@/components/Card';
+import { Protected } from '@/components/Protected';
+import { calculateRD } from '@/lib/calculations';
+import { currency } from '@/lib/format';
+export default function RDCalculatorPage(){const[monthly,setMonthly]=useState(3000);const[rate,setRate]=useState(7);const[months,setMonths]=useState(24);const maturity=useMemo(()=>calculateRD(monthly,rate,months),[monthly,rate,months]);return <Protected><div className="mx-auto max-w-3xl space-y-6"><div><p className="text-sm font-bold text-emerald-500">RD Calculator</p><h1 className="text-3xl font-black">Recurring deposit maturity</h1></div><Card><div className="grid gap-4 md:grid-cols-3"><label>Monthly Deposit<input className="mt-2 w-full rounded-2xl border p-3 dark:bg-slate-900" type="number" value={monthly} onChange={e=>setMonthly(Number(e.target.value))}/></label><label>Interest %<input className="mt-2 w-full rounded-2xl border p-3 dark:bg-slate-900" type="number" value={rate} onChange={e=>setRate(Number(e.target.value))}/></label><label>Months<input className="mt-2 w-full rounded-2xl border p-3 dark:bg-slate-900" type="number" value={months} onChange={e=>setMonths(Number(e.target.value))}/></label></div><div className="mt-8 rounded-3xl bg-violet-500/10 p-6"><p className="text-sm text-slate-500">Maturity Amount</p><p className="text-4xl font-black text-violet-500">{currency(maturity)}</p></div></Card></div></Protected>}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Puppy outline icon">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <path d="M157 218c-33-61 4-102 53-54 13-6 29-10 46-10s33 4 46 10c49-48 86-7 53 54" fill="none" stroke="#facc15" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137 264c0-69 52-120 119-120s119 51 119 120c0 76-49 128-119 128S137 340 137 264Z" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M208 263h.1M304 263h.1" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+  <path d="M239 302c9 8 25 8 34 0" fill="none" stroke="#facc15" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 304v20" stroke="#facc15" stroke-width="18" stroke-linecap="round"/>
+  <path d="M229 342c14 14 40 14 54 0" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+</svg>
