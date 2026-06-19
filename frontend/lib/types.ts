@@ -1,4 +1,4 @@
-export type AssetType = 'STOCK' | 'MUTUAL_FUND' | 'CASH' | 'OTHER';
+export type AssetType = 'STOCK' | 'US_STOCK' | 'OPTION' | 'MUTUAL_FUND' | 'CASH' | 'OTHER';
 export interface Portfolio { id: number; name: string; description?: string; base_currency: string; }
 export interface SummaryRow { id:number; type:string; name:string; symbol:string; invested:number; current_value:number; profit_loss:number; profit_loss_percentage:number; }
 export interface PortfolioSummary {

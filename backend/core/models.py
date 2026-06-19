@@ -53,7 +53,9 @@ class Portfolio(TimeStampedModel):
 
 class Investment(TimeStampedModel):
     class AssetType(models.TextChoices):
-        STOCK = 'STOCK', 'Stock'
+        STOCK = 'STOCK', 'Indian Stock'
+        US_STOCK = 'US_STOCK', 'US Stock'
+        OPTION = 'OPTION', 'Option'
         MUTUAL_FUND = 'MUTUAL_FUND', 'Mutual Fund'
         CASH = 'CASH', 'Cash Balance'
         OTHER = 'OTHER', 'Other'
@@ -77,9 +79,10 @@ class Investment(TimeStampedModel):
         ordering = ['-buy_date', '-created_at']
 
     def save(self, *args, **kwargs):
-        if self.asset_type == self.AssetType.STOCK and self.quantity and self.buy_price:
+        market_assets = [self.AssetType.STOCK, self.AssetType.US_STOCK, self.AssetType.OPTION]
+        if self.asset_type in market_assets and self.quantity and self.buy_price:
             self.invested_amount = self.quantity * self.buy_price
-        if self.asset_type == self.AssetType.STOCK and self.quantity and self.current_price:
+        if self.asset_type in market_assets and self.quantity and self.current_price:
             self.current_value = self.quantity * self.current_price
         if self.asset_type == self.AssetType.CASH:
             self.current_value = self.invested_amount

@@ -4,7 +4,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, Res
 import { Card } from './Card';
 import { PortfolioSummary } from '@/lib/types';
 
-const palette = ['#facc15', '#18181b', '#22c55e', '#ef4444', '#a3a3a3', '#f59e0b', '#84cc16'];
+const palette = ['#facc15', '#fde047', '#f59e0b', '#eab308', '#fef08a', '#84cc16', '#22c55e'];
 
 export function DashboardCharts({ summary }: { summary: PortfolioSummary }) {
   const allocation = Object.entries(summary.asset_allocation || {}).map(([name, value]) => ({ name, value }));

@@ -9,7 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@react-oauth/google": "latest",
     "clsx": "latest",
     "lucide-react": "latest",
     "next": "latest",

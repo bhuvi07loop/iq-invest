@@ -58,7 +58,7 @@ def add_months_approx(start_date, months):
 
 
 def risk_score(asset_allocation, sector_allocation):
-    stock_pct = Decimal(asset_allocation.get('STOCK', 0))
+    stock_pct = Decimal(asset_allocation.get('STOCK', 0)) + Decimal(asset_allocation.get('US_STOCK', 0)) + Decimal(asset_allocation.get('OPTION', 0))
     top_sector_pct = max([Decimal(v) for v in sector_allocation.values()] or [Decimal(0)])
     score = Decimal(35) + (stock_pct * Decimal('0.45')) + (top_sector_pct * Decimal('0.20'))
     return int(min(max(score, Decimal(1)), Decimal(100)))
